@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hover · My cards</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153a3c;background:#f4f7f5;font:15px/1.5 "Segoe UI",sans-serif}
+header{background:#103638;color:white}header div,main{max-width:1160px;margin:auto;padding:20px 4%;display:flex;align-items:center;gap:14px}
+header b{font-size:21px;margin-right:auto}header a{color:#c1f5df;text-decoration:none;padding:8px 12px;border-radius:9px}header a:hover{background:#245052}header a[aria-current="page"]{color:#103638;background:#c1f5df}header div{gap:6px;flex-wrap:wrap} [hidden]{display:none!important} #summary{font-weight:600;overflow-wrap:anywhere;color:#126751}
+main{align-items:start;gap:28px;padding-top:34px}aside{width:242px;flex-shrink:0}section{flex:1;min-width:0}
+h1,h2,p{margin:0 0 12px}h1{font-size:30px;letter-spacing:-.7px;overflow-wrap:anywhere}h2{font-size:18px}
+small,p{color:#536b69}small{font-size:13px}a{color:#146650;font-weight:600;text-underline-offset:3px}
+button,input,textarea,select{font:inherit;border:1px solid #d5e0dc;border-radius:9px;padding:8px 12px;color:inherit;background:white;max-width:100%}
+button{font-weight:600;cursor:pointer;font-size:14px}button:hover{background:#e2f1e9}button:disabled{opacity:.5;cursor:default}
+.primary,button.active{background:#126751;border-color:#126751;color:white}.primary:hover{background:#105643}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+#folders button{display:flex;justify-content:space-between;gap:8px;text-align:left;width:100%;margin-bottom:6px;overflow-wrap:anywhere}
+#folders{margin:16px 0}article,dialog{background:white;border:1px solid #dce5e0;padding:19px;border-radius:15px;margin-bottom:12px}
+article .row{justify-content:space-between;margin:0 0 10px}article h2{margin:0}#search{width:100%;margin:4px 0 16px}
+#cards article{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:16px;overflow-wrap:anywhere}
+#cards article div{white-space:pre-wrap}dialog{margin:auto;width:min(440px,93vw);color:inherit}dialog::backdrop{background:#0d2f3577}
+dialog label{display:block;margin:10px 0}dialog input,dialog textarea,dialog select{width:100%;display:block;margin-top:5px}textarea{resize:vertical}
+#status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#103638;color:white;border-radius:12px;padding:12px 20px;z-index:5}
+#status:empty{display:none}.danger{color:#ac3535}#tools{margin-top:24px}
+@media(max-width:740px){main{display:block}aside{width:auto;margin-bottom:24px}#cards article{grid-template-columns:1fr}header div{flex-wrap:wrap}}
+</style>
+<header><div><img src="48.png" width="36" alt=""><b>Hover</b><a href="#library">My cards</a><a href="#export">Accounts &amp; export</a></div></header>
+<main><aside><h2>Folders</h2><small>New cards go to the selected folder.</small>
+<div id="folders"></div><button id="create">+ New folder</button>
+<article id="tools"><h2>Quick save</h2><p>Hover over a word, then click Save card or press <b>F2</b>. Hold <b>Shift</b> for the full sentence.</p><small>Cards stay in this browser profile. Export a backup before uninstalling Hover.</small></article></aside>
+<section id="library"><h1 id="heading"></h1>
+<div class="row"><button id="add" class="primary">+ Add card</button><button id="rename">Rename folder</button><button id="delete" class="danger">Delete empty folder</button></div>
+<input type="search" id="search" placeholder="Search words and translations" aria-label="Search cards">
+<div id="cards"></div>
+</section><section id="export" hidden><h1>Accounts &amp; export</h1>
+<p id="summary"></p><p>Sign in on the service’s website. Hover never sees your password. Exports include all cards in the selected folder.</p>
+<article><div class="row"><h2>Quizlet</h2><a href="https://quizlet.com/login" target="_blank" rel="noopener">Sign in ↗</a></div>
+<p>Open the import preview, check the card count, then click Import in Quizlet. Review visibility before publishing.</p>
+<button class="primary" id="quizlet">Preview in Quizlet ↗</button> <button id="copyQuizlet">Copy only</button> <button id="sampleQuizlet">Test with 2 examples</button>
+<small style="display:block;margin-top:10px">If the editor stays empty, use Copy only, then Import → Ctrl + V. Choose Tab and New Line.</small></article>
+<article><div class="row"><h2>Anki</h2><a href="https://ankiweb.net/account/login" target="_blank" rel="noopener">Sign in to AnkiWeb ↗</a></div>
+<p>In Anki Desktop, use File → Import. Select the text file and choose a deck. Sync from Anki to see your cards on AnkiWeb.</p>
+<button id="anki">Download Anki file</button></article>
+<article><div class="row"><h2>Google Sheets</h2><a href="https://sheets.google.com/" target="_blank" rel="noopener">Open Sheets ↗</a></div>
+<p>Paste into the first cell of a blank sheet. Terms and translations fill two columns.</p>
+<button id="sheets">Copy for Sheets</button> <button id="csv">Download CSV</button></article>
+</section></main>
+<dialog id="manual" aria-labelledby="manualTitle">
+<h2 id="manualTitle">Copy cards manually</h2>
+<p>Automatic copying was blocked. Press <b>Ctrl + C</b> to copy the selected text, then paste with <b>Ctrl + V</b>.</p>
+<label>Cards to import<textarea id="exportText" readonly rows="7" wrap="off" spellcheck="false"></textarea></label>
+<div class="row"><button id="selectText">Select all</button><button id="closeManual">Close</button></div>
+<a id="openService" target="_blank" rel="noopener"></a>
+</dialog>
+<dialog id="modal"><form id="form"><h2 id="caption"></h2>
+<label id="nameRow">Folder name<input id="name" maxlength="50"></label>
+<div id="fields"><label>Term<textarea rows="3" id="front" dir="auto"></textarea></label>
+<label>Translation<textarea rows="3" id="back" dir="auto"></textarea></label>
+<label id="moveRow">Move to<select id="destination"></select></label></div>
+<p id="warning"></p><div class="row"><button class="primary" id="submit">Save</button><button type="button" id="cancel">Cancel</button><button type="button" id="remove" class="danger">Delete card</button></div>
+</form></dialog><div role="status" id="status"></div>
+<script src="cards.js"></script><script src="library.js"></script></html>
+
+

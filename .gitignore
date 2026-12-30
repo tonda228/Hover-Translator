@@ -1,0 +1,40 @@
+# Local credentials and signing keys
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.local.json
+secrets.local.json
+
+# Dependencies and generated extension packages
+node_modules/
+.cache/
+coverage/
+/build/
+/dist/
+/artifacts/
+/web-ext-artifacts/
+*.crx
+*.xpi
+/*.zip
+/*.tgz
+
+# Browser testing and local profiles
+/playwright-report/
+/test-results/
+/.browser-profile/
+/.playwright/
+*.log
+
+# Local editor and OS files
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

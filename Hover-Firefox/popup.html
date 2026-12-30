@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<style>
+[hidden]{display:none!important}body{width:314px;margin:0;font:14px/1.45 "Segoe UI",sans-serif;color:#142f34;background:#f6faf9}
+header,label{display:flex;align-items:center;justify-content:space-between}
+header{background:#123d40;color:white;padding:16px 18px;font-size:19px;font-weight:650}
+img{width:32px;margin-right:10px}strong{margin-right:auto}
+main{padding:10px 18px 15px}
+label{padding:10px 0;border-bottom:1px solid #dfe9e7}
+input{appearance:none;cursor:pointer;background:#a4b4b6;border-radius:20px;width:36px;height:21px;margin:0;padding:3px}
+input:checked{background:#12866d}header input:checked{background:#19ad88}
+input:before{content:"";display:block;width:15px;height:15px;background:white;border-radius:50%}
+input:checked:before{transform:translateX(15px)}
+select{font:inherit;color:inherit;padding:4px;border:1px solid #c6d9d6;border-radius:7px;background:white}
+p{font-size:13px;margin:13px 0 8px}small{color:#486564;display:block}
+aside{background:#e5f3ee;border-radius:12px;padding:10px 12px;margin:14px 0;font-size:13px}
+aside div{display:flex;align-items:center;justify-content:space-between;padding:4px 0}
+kbd{font:600 12px "Segoe UI",sans-serif;background:white;border:1px solid #bfd9d0;border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+aside p{margin:8px 0 2px;color:#365c55}
+body{width:332px}#folder{max-width:202px}nav{display:flex;gap:8px;margin:6px 0}
+a{background:#126552;color:white;text-decoration:none;padding:8px 0;border-radius:8px;text-align:center;flex:1;font-weight:600}
+a+a{background:#def0ea;color:#126552}a:hover{filter:brightness(.93)}label{padding:7px 0}
+</style>
+<header><img src="48.png" alt=""><strong>Hover</strong><a href="reader.html" target="_blank" style="flex:none;font-size:13px;padding:6px 12px;margin-right:14px;background:#def0ea;color:#126552">Open PDF</a><input id="enabled" type="checkbox" aria-label="Enable translation"></header>
+<main>
+<nav><a href="library.html" target="_blank">My cards</a><a href="library.html#export" target="_blank">Export</a><a href="ai.html" target="_blank">AI Settings</a></nav>
+<label>Save cards to<select id="folder"></select></label><small id="folderError"></small>
+<button hidden id="access" style="background:#126552;color:white;border:0;border-radius:8px;padding:10px;width:100%;cursor:pointer">Allow access to Google Translate</button>
+<label>Translator<select id="provider"><option value="google">Google Translate</option><option value="memory">MyMemory</option></select></label>
+<label hidden>Translate from<select id="source"></select></label>
+<label>Translate into<select id="target">
+<option value="ru">Russian</option><option value="en">English</option><option value="uk">Ukrainian</option><option value="de">German</option><option value="fr">French</option><option value="es">Spanish</option><option value="it">Italian</option><option value="pt">Portuguese</option><option value="tr">Turkish</option><option value="kk">Kazakh</option><option value="zh-CN">Chinese (Simplified)</option><option value="ja">Japanese</option><option value="ko">Korean</option>
+</select></label>
+<label>Hold Alt to translate instantly<input type="checkbox" id="alt"></label>
+<label>Hover delay<select id="delay"><option value="200">0.2 s</option><option value="450">0.45 s</option><option value="800">0.8 s</option><option value="1200">1.2 s</option></select></label>
+
+<label>Translate subtitles<input type="checkbox" id="captions"></label>
+<aside>
+<div>Translate a word <b id="wordKeys">Hover</b></div>
+<div>Translate a sentence <b><kbd id="sentenceKeys">Shift</kbd> + Hover</b></div>
+<div>Gemini translation <b><kbd id="aiKeys">Ctrl + Shift</kbd> + Hover</b></div>
+<div>Save a flashcard <kbd>F2</kbd></div><div>Hide translation <kbd>Esc</kbd></div>
+
+<p>Hover over a selection to translate it. Subtitles are translated a line at a time.</p>
+</aside>
+<small id="notice"></small>
+</main><script src="defaults.js"></script><script src="cards.js"></script><script src="popup.js"></script></html>

@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Hover Translator",
+  "description": "Translate on hover, save flashcards and export folders to Quizlet, Anki or Sheets.",
+  "version": "1.4.0",
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://translate.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Hover"
+  },
+  "icons": {
+    "16": "16.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "defaults.js",
+        "hover.js"
+      ],
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://quizlet.com/*"
+      ],
+      "js": [
+        "quizlet.js"
+      ]
+    }
+  ],
+  "optional_host_permissions": [
+    "https://api.mymemory.translated.net/*",
+    "https://generativelanguage.googleapis.com/*"
+  ]
+}

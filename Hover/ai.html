@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hover · AI Settings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f5;color:#143a38;font:15px/1.5 "Segoe UI",sans-serif}main{max-width:620px;margin:5vh auto;padding:18px}
+header{display:flex;align-items:center;gap:12px}h1{font-size:25px}h2{font-size:18px;margin:0}section{background:white;border:1px solid #d5e5dd;border-radius:16px;padding:22px;margin-top:16px}
+a{color:#11614e;font-weight:600}small{display:block;color:#486564;font-size:13px;margin:10px 0}
+input,button,select{font:inherit;padding:10px;border-radius:8px;border:1px solid #ccded9;background:white;color:inherit}input[type=password],select{width:100%;margin-top:7px}
+button{cursor:pointer;margin:8px 6px 0 0;font-weight:600}#test{background:#126751;color:white}button:disabled,select:disabled{opacity:.55}
+#status{background:#e5f3ee;padding:10px 14px;border-radius:8px;overflow-wrap:anywhere}#status.error{background:#ffede7;color:#853521}
+label{display:block;margin-top:14px}kbd{background:#e9f2ee;padding:3px 6px;border-radius:4px}
+</style>
+<main><header><img src="48.png" width="40" alt=""><h1>Hover · AI Settings</h1></header>
+<section><h2>Gemini 3.1 Flash-Lite</h2>
+<p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get an API key ↗</a> in Google AI Studio. Use a project with billing disabled if you only want free usage.</p>
+<label>Gemini API key<input id="secret" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key here"></label>
+<small>Stored locally in this browser profile, without extra encryption. Testing sends “Good morning!” to Google and uses one request.</small>
+<button id="test">Test &amp; save</button><button id="remove" disabled>Remove key</button>
+<p id="status" role="status">Checking settings…</p>
+</section>
+<section><h2>Translation mode</h2>
+<label><input id="mode" type="checkbox" disabled> Enable Gemini with Ctrl + Shift</label>
+<p>Hover to translate a word.<br><kbd>Shift</kbd> translates the full sentence with your regular translator.<br><kbd>Ctrl + Shift</kbd> uses Gemini for a natural translation of the full sentence, including slang and idioms.</p>
+<small>Gemini receives the text being translated. On the free tier Google may use this data to improve its products. Avoid sensitive text. <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Pricing &amp; data use ↗</a></small>
+</section></main><script src="ai.js"></script></html>

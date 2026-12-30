@@ -1,0 +1,12 @@
+* text=auto
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.png binary
+
+# Keep upstream PDF.js code, fonts, CMaps and licenses byte-for-byte.
+Hover/pdfjs/** -text !eol linguist-vendored
+Hover-Firefox/pdfjs/** -text !eol linguist-vendored

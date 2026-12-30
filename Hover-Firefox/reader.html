@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hover · PDF reader</title>
+<link rel="stylesheet" href="reader.css">
+<header translate="no">
+<div class="brand"><img src="48.png" alt="" width="31">Hover</div>
+<button id="open">Open PDF</button><button id="link">Open URL</button>
+<span id="name">PDF reader</span>
+<div id="controls" hidden>
+<button id="prev" title="Previous page (←)" aria-label="Previous page">‹</button>
+<input id="page" type="number" min="1" value="1" aria-label="Page number"> / <span id="total"></span>
+<button id="next" title="Next page (→)" aria-label="Next page">›</button>
+<button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit width">Fit width</button><button id="plus" aria-label="Zoom in">+</button>
+</div>
+<a href="library.html" target="_blank">My cards ↗</a>
+</header>
+<input hidden id="file" type="file" accept=".pdf,application/pdf">
+<div id="status" translate="no" role="status" hidden></div>
+<main id="viewer">
+<section id="welcome" translate="no">
+<div class="badge">PDF</div>
+<h1>Read with Hover</h1>
+<p>Drop a PDF here or open one from your device.</p>
+<button id="choose">Choose a PDF</button>
+<p class="muted">Local files stay on this device. Hover sends the text you translate to your selected translator.</p>
+</section>
+<div id="sheet" hidden></div>
+</main>
+<footer translate="no"><span>Hover · Word</span><span><kbd>Shift</kbd> Sentence</span><span><kbd>Ctrl + Shift</kbd> Gemini</span><span><kbd>F2</kbd> Save card</span><span><kbd>Esc</kbd> Hide</span><span id="folder"></span></footer>
+<dialog id="dialog" translate="no"><form id="form"><h2>Open a PDF link</h2><label>Direct PDF URL<input type="url" required id="url" placeholder="https://example.org/book.pdf"></label><p>Use a public HTTPS link. If the site blocks access, download the file and open it locally.</p><button type="button" id="cancel">Cancel</button> <button>Open</button></form></dialog>
+<script src="defaults.js"></script><script src="hover.js"></script><script type="module" src="reader.mjs"></script>
+</html>
